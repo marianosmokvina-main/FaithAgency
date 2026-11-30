@@ -13,7 +13,7 @@
   const idle = (fn) => ('requestIdleCallback' in window ? window.requestIdleCallback(fn, { timeout: 1500 }) : setTimeout(fn, 200));
 
   const WA_NUMBER = '5492478577335';
-  const CALENDLY_URL = 'https://calendly.com/marianosmokvina/faith-agency-strategic-call?hide_event_type_details=1&hide_gdpr_banner=1&background_color=13120f&text_color=f4efe4&primary_color=c9a84c';
+  const CALENDLY_URL = 'https://calendly.com/marianosmokvina/faith-agency-strategic-call?hide_event_type_details=1&hide_gdpr_banner=1&background_color=13120f&text_color=f4efe4&primary_color=e6c873';
   const waLink = (text) => `https://wa.me/${WA_NUMBER}?text=${encodeURIComponent(text)}`;
 
   const mqReduced = window.matchMedia('(prefers-reduced-motion: reduce)');
@@ -302,11 +302,83 @@
     onScroll();
   }
 
-  /* marcadores que se dibujan al llegar a ellos */
+  /* ---------- Marcadores: se subrayan línea por línea, en orden ----------
+     Cada marcador se parte en sus líneas reales; dentro de un mismo bloque (el hero, o un
+     mismo párrafo o título) las líneas se dibujan una detrás de otra. */
+  const LINE_DUR = 0.55;
+  const LINE_GAP = 0.08;
+  const markers = $$('.marker');
+  const groupOf = (mk) => mk.closest('.hero') || mk.closest('p, h1, h2, h3') || mk.parentElement;
+  const markGroups = new Map();
+  markers.forEach((mk) => { const g = groupOf(mk); if (!markGroups.has(g)) markGroups.set(g, []); markGroups.get(g).push(mk); });
+
+  function splitLines(mk) {
+    /* unidades: las palabras ya separadas por la revelación (.w) o, si no hay, se separan aquí */
+    Array.from(mk.childNodes).forEach((n) => {
+      if (n.nodeType !== 3) return;
+      const frag = document.createDocumentFragment();
+      n.textContent.split(/(\s+)/).forEach((part) => {
+        if (!part) return;
+        if (/^\s+$/.test(part)) { frag.appendChild(document.createTextNode(part)); return; }
+        const w = document.createElement('span');
+        w.className = 'mk-w';
+        w.textContent = part;
+        frag.appendChild(w);
+      });
+      n.replaceWith(frag);
+    });
+    const nodes = Array.from(mk.childNodes);
+    const lines = [];
+    let current = null;
+    let lastTop = null;
+    nodes.forEach((n) => {
+      if (n.nodeType === 1) {
+        const top = Math.round(n.getBoundingClientRect().top);
+        if (lastTop === null || Math.abs(top - lastTop) > 4) { current = []; lines.push(current); lastTop = top; }
+      }
+      if (current) current.push(n);
+    });
+    return lines.map((group) => {
+      const span = document.createElement('span');
+      span.className = 'mk-line';
+      /* el espacio final de cada línea queda fuera del trazo */
+      let tail = null;
+      if (group.length && group[group.length - 1].nodeType === 3) tail = group.pop();
+      group[0].before(span);
+      group.forEach((n) => span.appendChild(n));
+      if (tail) span.after(tail);
+      return span;
+    });
+  }
+
+  function splitMarkers() {
+    if (isLite()) return;
+    const now = performance.now() / 1000;
+    markGroups.forEach((list) => {
+      const view = list[0].classList.contains('marker--view');
+      const first = parseFloat(getComputedStyle(list[0]).getPropertyValue('--d')) || 0.2;
+      let t = view ? 0.15 : Math.max(0, first - now);
+      list.forEach((mk) => {
+        if (mk.classList.contains('is-split')) return;
+        splitLines(mk).forEach((line) => {
+          line.style.animationDelay = `${t.toFixed(2)}s`;
+          t += LINE_DUR + LINE_GAP;
+        });
+        mk.classList.add('is-split');
+      });
+    });
+  }
+  if (document.fonts && document.fonts.ready) document.fonts.ready.then(splitMarkers);
+  else window.addEventListener('load', splitMarkers);
+
+  /* los del resto de la página arrancan al llegar a ellos (todo su bloque a la vez, en cadena) */
   const markIO = 'IntersectionObserver' in window ? new IntersectionObserver((entries, obs) => {
-    entries.forEach((e) => { if (e.isIntersecting) { e.target.classList.add('is-marked'); obs.unobserve(e.target); } });
+    entries.forEach((e) => {
+      if (!e.isIntersecting) return;
+      (markGroups.get(groupOf(e.target)) || [e.target]).forEach((mk) => { mk.classList.add('is-marked'); obs.unobserve(mk); });
+    });
   }, { rootMargin: '0px 0px -30% 0px' }) : null;
-  $$('.marker--view').forEach((m) => (markIO ? markIO.observe(m) : m.classList.add('is-marked')));
+  $$('.marker--view').forEach((mk) => (markIO ? markIO.observe(mk) : mk.classList.add('is-marked')));
 
   /* iconos de "Lo que ganas": en pantallas táctiles giran cuando el beneficio pasa por el centro */
   if ('IntersectionObserver' in window && !window.matchMedia('(hover: hover)').matches) {
@@ -460,14 +532,19 @@
   }
   if (slot) {
     if (!EMBED) loadCalendly();
-    else if ('IntersectionObserver' in window) {
-      const calIO = new IntersectionObserver(([e]) => {
-        if (!e.isIntersecting) return;
-        calIO.disconnect();
-        idle(loadCalendly);
-      }, { rootMargin: '1000px 0px' });
-      calIO.observe(slot);
-    } else loadCalendly();
+    else {
+      /* se carga temprano, pero nunca durante la carga de la página ni en medio de un scroll:
+         tras el primer desplazamiento, en cuanto la persona se detiene 1,2 s (o al tocar "Agendar") */
+      let calT = null;
+      const onCalScroll = () => {
+        clearTimeout(calT);
+        calT = setTimeout(() => {
+          window.removeEventListener('scroll', onCalScroll);
+          idle(loadCalendly);
+        }, 1200);
+      };
+      window.addEventListener('scroll', onCalScroll, { passive: true });
+    }
   }
 
   /* todos los "Agenda tu llamada" llevan al calendario */
@@ -485,6 +562,19 @@
     b.classList.add('is-pressed');
     setTimeout(() => b.classList.remove('is-pressed'), 700);
   }, { passive: true });
+
+  /* ---------- Mitos: carrusel en el móvil (puntos que marcan la tarjeta visible) ---------- */
+  const mythsList = $('[data-myths]');
+  const mythsDots = $('[data-myths-dots]');
+  if (mythsList && mythsDots && 'IntersectionObserver' in window) {
+    const cards = $$('.myth', mythsList);
+    const pips = cards.map(() => { const i = document.createElement('i'); mythsDots.appendChild(i); return i; });
+    const mythIO = new IntersectionObserver((entries) => {
+      entries.forEach((e) => { if (e.intersectionRatio > 0.6) pips.forEach((p, k) => p.classList.toggle('is-on', cards[k] === e.target)); });
+    }, { root: mythsList, threshold: [0.6] });
+    cards.forEach((c) => mythIO.observe(c));
+    pips[0] && pips[0].classList.add('is-on');
+  }
 
   /* ---------- Cuestionario "¿Es para mí?" ---------- */
   const quiz = $('[data-quiz]');

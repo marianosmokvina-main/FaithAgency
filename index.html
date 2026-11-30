@@ -25,9 +25,9 @@
 
   <link rel="preload" href="assets/fonts/montserrat-400-700.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="preload" href="assets/fonts/general-sans-600.woff2" as="font" type="font/woff2" crossorigin>
-  <link rel="stylesheet" href="styles.css?v=20261117d">
+  <link rel="stylesheet" href="styles.css?v=20261130a">
   <script>document.documentElement.classList.remove('no-js');document.documentElement.classList.add('js');try{var m=localStorage.getItem('fa-modo');if(m)document.documentElement.classList.add.apply(document.documentElement.classList,m.split(' '));}catch(e){}</script>
-  <script src="script.js?v=20261117d" defer></script>
+  <script src="script.js?v=20261130a" defer></script>
 
   <script type="application/ld+json">
   {"@context":"https://schema.org","@type":"ProfessionalService","name":"FaithAgency","url":"https://faithagency.com.ar/","logo":"https://faithagency.com.ar/assets/img/icon-512.png","image":"https://faithagency.com.ar/assets/img/og.jpg","description":"Convertimos tus redes y YouTube en un canal de clientes con el Método FAITH.","founder":{"@type":"Person","name":"Mariano"},"areaServed":"Hispanohablantes","sameAs":["https://www.instagram.com/faithagency","https://www.tiktok.com/@byfaithagency"]}
@@ -64,7 +64,7 @@
   <section class="hero" id="inicio" data-chapter="Inicio">
     <svg class="hero__fish" viewBox="0 0 330 150" aria-hidden="true" focusable="false">
       <defs>
-        <linearGradient id="oro" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#e2c070"/><stop offset=".55" stop-color="#c9a84c"/><stop offset="1" stop-color="#a8862f"/></linearGradient>
+        <linearGradient id="oro" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#f5df9e"/><stop offset=".55" stop-color="#e6c873"/><stop offset="1" stop-color="#cfae55"/></linearGradient>
       </defs>
       <path class="fish-halo" pathLength="1" d="M294 6C266 36 246 54 234 64C196 98 150 122 100 122C46 122 6 96 6 64C6 32 46 6 100 6C150 6 196 30 234 64C246 74 266 94 294 124"/>
       <path class="fish-line" pathLength="1" d="M294 6C266 36 246 54 234 64C196 98 150 122 100 122C46 122 6 96 6 64C6 32 46 6 100 6C150 6 196 30 234 64C246 74 266 94 294 124"/>
@@ -133,7 +133,10 @@
         <figure class="case">
           <div class="case__frame" data-case>
             <div class="case__cover" aria-hidden="true">
+              <span class="case__tag"><i></i>Vídeo</span>
               <svg class="case__fish"><use href="#i-pez"/></svg>
+              <span class="case__hint">Ver el caso</span>
+              <span class="case__bar"><i></i></span>
               <span class="case__dur">1:29</span>
             </div>
             <button class="case__play" type="button" aria-label="Ver el vídeo del caso con sonido (1 minuto y 29 segundos)">
@@ -162,7 +165,7 @@
         <h2 class="h2 h2--xl" data-reveal>No te falta disciplina. <mark class="marker marker--view" style="--d:.9s">Te falta un sistema.</mark></h2>
         <p class="body">Casi siempre, detrás de unas redes que no venden hay una de estas ideas.</p>
       </div>
-      <ul class="myths">
+      <ul class="myths" data-myths aria-label="Mitos y realidades (desliza para ver más)">
         <li class="myth">
           <div class="myth__side myth__side--mito"><p class="myth__tag"><svg aria-hidden="true"><use href="#i-x"/></svg>Mito</p><p class="myth__txt">Más visitas es igual a más clientes</p></div>
           <div class="myth__side myth__side--real"><p class="myth__tag"><svg aria-hidden="true"><use href="#i-ok"/></svg>Realidad</p><p class="myth__true">Pocas visitas de la persona correcta valen más que miles de curiosos.</p></div>
@@ -188,6 +191,7 @@
           <div class="myth__side myth__side--real"><p class="myth__tag"><svg aria-hidden="true"><use href="#i-ok"/></svg>Realidad</p><p class="myth__true">La recomendación es un canal. Tus redes pueden ser otro: cuantos más canales, mejor.</p></div>
         </li>
       </ul>
+      <div class="myths__nav" aria-hidden="true"><span class="myths__hint">Desliza</span><span class="myths__dots" data-myths-dots></span></div>
     </div>
   </section>
 
@@ -314,8 +318,8 @@
       <p class="chapter">Nuestro compromiso</p>
       <div class="promise glass">
         <svg class="promise__seal" aria-hidden="true"><use href="#i-pez"/></svg>
-        <h2 class="h2">Si no cumplimos, lo compensamos.</h2>
-        <p class="body">Entregamos lo que acordamos. No prometemos lo que no podemos lograr ni medir: todo se acuerda entre las dos partes, sin letra pequeña.</p>
+        <h2 class="h2">En tus primeros 14 días tienes tu estrategia, tus guiones y tus primeros vídeos publicados.</h2>
+        <p class="body">Solo prometemos lo que podemos cumplir y medir.</p>
       </div>
       <a class="btn btn--gold" href="#agenda" data-agendar>
         <span class="btn__icon" aria-hidden="true"><svg class="ic-a"><use href="#i-cal"/></svg><svg class="ic-b"><use href="#i-ok"/></svg></span>
@@ -416,7 +420,7 @@
         <details class="faq__item" id="faq-tiempo"><summary>¿Cuánto tiempo me lleva a mí?<span class="plus" aria-hidden="true"></span></summary><div class="faq__a"><p>Solo el tiempo de grabarte, en fechas que acordamos para que no choquen con tu trabajo.</p></div></details>
         <details class="faq__item" id="faq-editores"><summary>Ya trabajé con editores y no funcionó. ¿Por qué ahora sería distinto?<span class="plus" aria-hidden="true"></span></summary><div class="faq__a"><p>Es más común de lo que parece: muchos expertos llegan después de probar con freelancers. La diferencia está en el orden: empezamos por la estrategia y tu voz, y la edición viene después.</p></div></details>
         <details class="faq__item" id="faq-precio"><summary>¿Cuánto cuesta?<span class="plus" aria-hidden="true"></span></summary><div class="faq__a"><p>Depende de lo que necesites. No vendemos paquetes cerrados: en la llamada vemos tu caso y armamos una propuesta a tu medida.</p></div></details>
-        <details class="faq__item" id="faq-resultados"><summary>¿Cuándo veo resultados?<span class="plus" aria-hidden="true"></span></summary><div class="faq__a"><p>Desde el primer mes tu contenido sale con constancia. Cuándo llegan las consultas depende de tu punto de partida, y en la llamada te damos una estimación honesta para tu caso.</p></div></details>
+        <details class="faq__item" id="faq-resultados"><summary>¿Cuándo veo resultados?<span class="plus" aria-hidden="true"></span></summary><div class="faq__a"><p>En tus primeros 14 días tienes tu estrategia, tus guiones y tus primeros vídeos publicados. Cuándo llegan las consultas depende de tu punto de partida, y en la llamada te damos una estimación honesta para tu caso.</p></div></details>
         <details class="faq__item" id="faq-parte"><summary>¿Puedo contratar solo una parte, como la edición?<span class="plus" aria-hidden="true"></span></summary><div class="faq__a"><p>Sí. Armamos la propuesta según lo que necesites.</p></div></details>
         <details class="faq__item" id="faq-pais"><summary>¿Trabajan con clientes de mi país?<span class="plus" aria-hidden="true"></span></summary><div class="faq__a"><p>Sí. Trabajamos en español con expertos de cualquier país, en dólares o euros.</p></div></details>
         <details class="faq__item" id="faq-llamada"><summary>¿Qué pasa en la llamada?<span class="plus" aria-hidden="true"></span></summary><div class="faq__a"><p>En 15 minutos conocemos tu negocio y lo que quieres conseguir, y te decimos con honestidad si podemos ayudarte.</p></div></details>
