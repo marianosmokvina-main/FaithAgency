@@ -25,9 +25,9 @@
 
   <link rel="preload" href="assets/fonts/montserrat-400-700.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="preload" href="assets/fonts/general-sans-600.woff2" as="font" type="font/woff2" crossorigin>
-  <link rel="stylesheet" href="styles.css?v=20261130b">
+  <link rel="stylesheet" href="styles.css?v=20261130c">
   <script>document.documentElement.classList.remove('no-js');document.documentElement.classList.add('js');try{var m=localStorage.getItem('fa-modo');if(m)document.documentElement.classList.add.apply(document.documentElement.classList,m.split(' '));}catch(e){}</script>
-  <script src="script.js?v=20261130b" defer></script>
+  <script src="script.js?v=20261130c" defer></script>
 
   <script type="application/ld+json">
   {"@context":"https://schema.org","@type":"ProfessionalService","name":"FaithAgency","url":"https://faithagency.com.ar/","logo":"https://faithagency.com.ar/assets/img/icon-512.png","image":"https://faithagency.com.ar/assets/img/og.jpg","description":"Convertimos tus redes y YouTube en un canal de clientes con el Método FAITH.","founder":{"@type":"Person","name":"Mariano"},"areaServed":"Hispanohablantes","sameAs":["https://www.instagram.com/faithagency","https://www.tiktok.com/@byfaithagency"]}
@@ -83,33 +83,33 @@
     <div class="wrap hero__text">
       <p class="kicker">Contenido para expertos que venden alto valor</p>
       <h1 class="h1"><span class="ln"><mark class="marker" style="--d:1.05s">Eres el mejor</mark> <span class="nw">en lo tuyo.</span></span> <span class="ln"><mark class="marker" style="--d:1.5s">Tus redes todavía no lo demuestran.</mark></span></h1>
-      <div class="hero__row">
-        <div class="hero__copy">
-          <p class="lead">Convertimos tus redes y YouTube en un canal de clientes con el <mark class="marker marker--strong" style="--d:2.05s">Método FAITH</mark>.</p>
-          <div class="hero__actions" id="hero-acciones">
-            <a class="btn btn--gold" href="#agenda" data-agendar>
-              <span class="btn__icon" aria-hidden="true"><svg class="ic-a"><use href="#i-cal"/></svg><svg class="ic-b"><use href="#i-ok"/></svg></span>
-              Agenda tu llamada de 15 minutos
-            </a>
-            <a class="link" href="#es-para-mi">¿No sabes si es para ti? Descúbrelo en 1 minuto</a>
-          </div>
-        </div>
-        <!-- tráiler: portada liviana; el vídeo se carga solo al tocar play -->
-        <figure class="case case--hero">
-          <div class="case__frame" data-case>
-            <div class="case__cover case__cover--foto" aria-hidden="true">
-              <img class="case__poster" src="assets/img/posters/trailer.webp" width="720" height="1280" alt="" decoding="async" fetchpriority="low">
-              <span class="case__tag"><i></i>Tráiler</span>
-              <span class="case__bar"><i></i></span>
-              <span class="case__dur">0:30</span>
-            </div>
-            <button class="case__play" type="button" aria-label="Ver el tráiler de FaithAgency con sonido (30 segundos)">
-              <svg aria-hidden="true"><use href="#i-play"/></svg>
-            </button>
-            <video class="case__vid" playsinline preload="none" width="720" height="1280" data-src="assets/video/trailer-720.mp4"></video>
-          </div>
-        </figure>
+      <p class="lead">Convertimos tus redes y YouTube en un canal de clientes con el <mark class="marker marker--strong" style="--d:2.05s">Método FAITH</mark>.</p>
+      <div class="hero__actions" id="hero-acciones">
+        <a class="btn btn--gold" href="#agenda" data-agendar>
+          <span class="btn__icon" aria-hidden="true"><svg class="ic-a"><use href="#i-cal"/></svg><svg class="ic-b"><use href="#i-ok"/></svg></span>
+          Agenda tu llamada de 15 minutos
+        </a>
+        <a class="link" href="#es-para-mi">¿No sabes si es para ti? Descúbrelo en 1 minuto</a>
       </div>
+    </div>
+
+    <!-- tráiler: portada liviana; el vídeo se carga solo al tocar play.
+         Celular: debajo de los botones. Escritorio: columna derecha, debajo del pez. -->
+    <div class="wrap hero__media">
+      <figure class="case case--hero">
+        <div class="case__frame" data-case>
+          <div class="case__cover case__cover--foto" aria-hidden="true">
+            <img class="case__poster" src="assets/img/posters/trailer.webp" width="720" height="1280" alt="" decoding="async" fetchpriority="low">
+            <span class="case__tag"><i></i>Vídeo</span>
+            <span class="case__bar"><i></i></span>
+            <span class="case__dur">0:30</span>
+          </div>
+          <button class="case__play" type="button" aria-label="Ver el tráiler de FaithAgency con sonido (30 segundos)">
+            <svg aria-hidden="true"><use href="#i-play"/></svg>
+          </button>
+          <video class="case__vid" playsinline preload="none" width="720" height="1280" data-src="assets/video/trailer-720.mp4"></video>
+        </div>
+      </figure>
     </div>
   </section>
 
