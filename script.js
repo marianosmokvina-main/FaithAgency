@@ -55,10 +55,12 @@
   }));
   syncModeButtons();
 
-  /* ---------- Vídeo del caso (con sonido, al tocar) ---------- */
-  const caseFrame = $('[data-case]');
-  if (caseFrame) {
+  /* ---------- Vídeos del tráiler y del caso (con sonido, al tocar; uno solo a la vez) ---------- */
+  const caseVids = [];
+  $$('[data-case]').forEach((caseFrame) => {
     const vid = $('.case__vid', caseFrame);
+    caseVids.push(vid);
+    vid.addEventListener('play', () => caseVids.forEach((v) => { if (v !== vid && !v.paused) v.pause(); }));
     $('.case__play', caseFrame).addEventListener('click', () => {
       if (!vid.src) vid.src = vid.dataset.src;
       vid.controls = true;
@@ -67,7 +69,7 @@
       if (p && p.catch) p.catch(() => {});
       vid.focus({ preventScroll: true });
     });
-  }
+  });
 
   /* ---------- El hilo: se dibuja con el scroll ---------- */
   const drawables = [];

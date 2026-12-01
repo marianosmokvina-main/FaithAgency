@@ -629,6 +629,25 @@ section[id] { scroll-margin-top: 8px; }
 }
 .hero__actions .btn { font-size: .9375rem; padding: 0 18px; gap: 9px; }
 
+/* tráiler en el hero: debajo del botón en el celular; a la derecha, bajo el pez, en escritorio */
+.case--hero { margin-top: 34px; }
+.case--hero .case__frame { max-width: 340px; margin-inline: 0; }
+.case__cover--foto::before, .case__cover--foto::after { display: none; }
+.case__poster { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; object-position: 50% 30%; }
+/* sombra abajo para que se lean la barra y la duración sobre la imagen */
+.case__cover--foto .case__bar::before {
+  content: "";
+  position: absolute;
+  left: -16px;
+  right: -74px;
+  bottom: -27px;
+  height: 120px;
+  background: linear-gradient(to top, rgba(8, 8, 7, .7), transparent);
+  z-index: -1;
+}
+/* el play va debajo del texto del vidrio de la portada, no encima */
+.case--hero .case__play { top: 76%; }
+
 /* ---------- 2 · Quién está detrás ---------- */
 .about__grid { display: grid; gap: 30px; }
 .about__photo { max-width: 420px; }
@@ -1570,6 +1589,11 @@ section[id] { scroll-margin-top: 8px; }
   .hero { padding-top: 150px; padding-bottom: calc(var(--cell) * 2); }
   .hero__text { padding-right: var(--gutter); }
   .hero__text > * { max-width: min(640px, calc(100vw - 2 * var(--gutter) - var(--fish-w) - 40px)); }
+  .hero__text > .hero__row { max-width: none; display: grid; grid-template-columns: minmax(0, 1fr) auto; column-gap: 48px; align-items: start; }
+  .hero__copy { max-width: min(640px, calc(100vw - 2 * var(--gutter) - var(--fish-w) - 40px)); }
+  /* el hueco queda fijo (portada 4:5): al dar play el cuadro crece a 9:16 hacia abajo sin mover el titular */
+  .case--hero { position: relative; width: min(300px, 22vw); aspect-ratio: 4 / 5; margin-top: 28px; }
+  .case--hero .case__frame { position: absolute; top: 0; left: 0; width: 100%; max-width: none; }
   .hero__text .h1 { max-width: none; font-size: clamp(2.6rem, 4.55vw, 4.4rem); }
   .h1 .ln { white-space: nowrap; }
 
