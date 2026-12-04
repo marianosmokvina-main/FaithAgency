@@ -1650,7 +1650,7 @@ section[id] { scroll-margin-top: 8px; }
   .calendly-slot[data-state="ready"] { min-height: 0; }
 
   .foot__inner { grid-template-columns: auto 1fr auto; align-items: center; gap: 40px; }
-  .foot__links { display: flex; justify-content: center; gap: 28px; }
+  .foot__links { display: flex; flex-wrap: wrap; justify-content: center; column-gap: 28px; row-gap: 0; min-width: 0; }
   .foot__giant { font-size: min(30vw, 30rem); padding-bottom: 0; }
 
   /* isla: muesca que cuelga del borde superior (idea wowww) */
