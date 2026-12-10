@@ -25,9 +25,9 @@
 
   <link rel="preload" href="assets/fonts/montserrat-400-700.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="preload" href="assets/fonts/general-sans-600.woff2" as="font" type="font/woff2" crossorigin>
-  <link rel="stylesheet" href="styles.css?v=20261204a">
+  <link rel="stylesheet" href="styles.css?v=20261210a">
   <script>document.documentElement.classList.remove('no-js');document.documentElement.classList.add('js');try{var m=localStorage.getItem('fa-modo');if(m)document.documentElement.classList.add.apply(document.documentElement.classList,m.split(' '));}catch(e){}</script>
-  <script src="script.js?v=20261130c" defer></script>
+  <script src="script.js?v=20261210a" defer></script>
 
   <script type="application/ld+json">
   {"@context":"https://schema.org","@type":"ProfessionalService","name":"FaithAgency","url":"https://faithagency.com.ar/","logo":"https://faithagency.com.ar/assets/img/icon-512.png","image":"https://faithagency.com.ar/assets/img/og.jpg","description":"Convertimos tus redes y YouTube en un canal de clientes con el Método FAITH.","founder":{"@type":"Person","name":"Mariano"},"areaServed":"Hispanohablantes","sameAs":["https://www.instagram.com/faithagency","https://www.tiktok.com/@byfaithagency","https://www.youtube.com/@byFaithagency"]}
@@ -73,12 +73,12 @@
 
     <!-- pulsos de luz que recorren las líneas de la grilla -->
     <div class="hero__pulses" aria-hidden="true">
-      <i class="p-h" style="--k:1;--t:9s;--dl:2.2s"></i>
-      <i class="p-h" style="--k:2;--t:12s;--dl:5.5s"></i>
-      <i class="p-h p-h--back" style="--k:3;--t:14s;--dl:8s"></i>
-      <i class="p-v" style="--k:4;--t:8s;--dl:3.4s"></i>
-      <i class="p-v" style="--k:2;--t:10s;--dl:6.8s"></i>
-      <i class="p-v p-v--up" style="--k:5;--t:11s;--dl:1.6s"></i>
+      <i class="p-h" style="--k:1;--t:9s;--dl:5.7s"></i>
+      <i class="p-h" style="--k:2;--t:12s;--dl:9.0s"></i>
+      <i class="p-h p-h--back" style="--k:3;--t:14s;--dl:11.5s"></i>
+      <i class="p-v" style="--k:4;--t:8s;--dl:6.9s"></i>
+      <i class="p-v" style="--k:2;--t:10s;--dl:10.3s"></i>
+      <i class="p-v p-v--up" style="--k:5;--t:11s;--dl:5.1s"></i>
     </div>
 
     <div class="wrap hero__text">
@@ -94,12 +94,11 @@
       </div>
     </div>
 
-    <!-- tráiler: portada liviana; el vídeo se carga solo al tocar play.
-         Celular: debajo de los botones. Escritorio: columna derecha, debajo del pez. -->
+    <!-- TRÁILER QUITADO POR AHORA (pedido de Mariano, 2026-12-10). Para volver a ponerlo, quitar este comentario:
     <div class="wrap hero__media">
-      <figure class="case case--hero">
+      <figure class="case case- -hero">
         <div class="case__frame" data-case>
-          <div class="case__cover case__cover--foto" aria-hidden="true">
+          <div class="case__cover case__cover- -foto" aria-hidden="true">
             <img class="case__poster" src="assets/img/posters/trailer.webp" width="720" height="1280" alt="" decoding="async" fetchpriority="low">
             <span class="case__tag"><i></i>Vídeo</span>
             <span class="case__bar"><i></i></span>
@@ -112,6 +111,7 @@
         </div>
       </figure>
     </div>
+    -->
   </section>
 
   <!-- 2 · QUIÉN ESTÁ DETRÁS -->
@@ -135,6 +135,122 @@
     </div>
   </section>
 
+  <!-- 2b · ALGUNOS DE NUESTROS TRABAJOS -->
+  <section class="sec sec--bronce works" id="trabajos" data-chapter="Trabajos">
+    <div class="wrap rail-wrap">
+      <span class="rail" aria-hidden="true"><i></i></span>
+      <p class="chapter">Trabajos</p>
+      <div class="works__grid">
+        <div class="works__text">
+          <h2 class="h2">Algunos de nuestros <mark class="marker marker--view">trabajos.</mark></h2>
+          <p class="body">Distintos estilos y un mismo objetivo: que cada segundo retenga. Toca uno para verlo con sonido, o mira el antes y después.</p>
+        </div>
+        <ul class="works__list" data-works aria-label="Trabajos de edición (desliza para ver más)">
+          <li class="work rv" style="--rot:-1.6deg">
+            <figure class="case work__case">
+              <div class="case__frame work__frame" data-case data-tilt>
+                <span class="work__tape" aria-hidden="true"></span>
+                <div class="case__cover case__cover--foto" aria-hidden="true">
+                  <img class="case__poster" src="assets/img/trabajos/entrevista.webp" width="540" height="960" alt="" loading="lazy" decoding="async">
+                  <span class="case__tag"><i></i>Vídeo</span>
+                  <span class="case__bar"><i></i></span>
+                  <span class="case__dur">0:29</span>
+                </div>
+                <button class="case__play" type="button" aria-label="Ver la edición estilo entrevista con sonido">
+                  <svg aria-hidden="true"><use href="#i-play"/></svg>
+                </button>
+                <video class="case__vid" playsinline preload="none" width="720" height="1280" data-src="assets/video/trabajos/entrevista.mp4" data-src-edit="assets/video/trabajos/entrevista.mp4" data-src-ad="assets/video/trabajos/entrevista-ad.mp4"></video>
+              </div>
+              <figcaption class="work__cap">
+                <h3 class="h3">Estilo entrevista</h3>
+                <p class="work__style">Apertura en blanco y negro, títulos gigantes detrás de la persona, pantallas de concepto y listas que se tildan solas.</p>
+                <div class="work__switch" role="group" aria-label="Qué versión ver">
+                  <button type="button" aria-pressed="true" data-ver="edit">Edición</button>
+                  <button type="button" aria-pressed="false" data-ver="ad">Antes y después</button>
+                </div>
+              </figcaption>
+            </figure>
+          </li>
+          <li class="work rv" style="--rot:1.2deg">
+            <figure class="case work__case">
+              <div class="case__frame work__frame" data-case data-tilt>
+                <span class="work__tape" aria-hidden="true"></span>
+                <div class="case__cover case__cover--foto" aria-hidden="true">
+                  <img class="case__poster" src="assets/img/trabajos/documental.webp" width="540" height="960" alt="" loading="lazy" decoding="async">
+                  <span class="case__tag"><i></i>Vídeo</span>
+                  <span class="case__bar"><i></i></span>
+                  <span class="case__dur">0:42</span>
+                </div>
+                <button class="case__play" type="button" aria-label="Ver la edición estilo documental con sonido">
+                  <svg aria-hidden="true"><use href="#i-play"/></svg>
+                </button>
+                <video class="case__vid" playsinline preload="none" width="720" height="1280" data-src="assets/video/trabajos/documental.mp4" data-src-edit="assets/video/trabajos/documental.mp4" data-src-ad="assets/video/trabajos/documental-ad.mp4"></video>
+              </div>
+              <figcaption class="work__cap">
+                <h3 class="h3">Estilo documental</h3>
+                <p class="work__style">Interfaces recreadas, cifras gigantes detrás de la persona, una barra de avance y subtítulos de documental.</p>
+                <div class="work__switch" role="group" aria-label="Qué versión ver">
+                  <button type="button" aria-pressed="true" data-ver="edit">Edición</button>
+                  <button type="button" aria-pressed="false" data-ver="ad">Antes y después</button>
+                </div>
+              </figcaption>
+            </figure>
+          </li>
+          <li class="work rv" style="--rot:-1deg">
+            <figure class="case work__case">
+              <div class="case__frame work__frame" data-case data-tilt>
+                <span class="work__tape" aria-hidden="true"></span>
+                <div class="case__cover case__cover--foto" aria-hidden="true">
+                  <img class="case__poster" src="assets/img/trabajos/neon.webp" width="540" height="960" alt="" loading="lazy" decoding="async">
+                  <span class="case__tag"><i></i>Vídeo</span>
+                  <span class="case__bar"><i></i></span>
+                  <span class="case__dur">0:30</span>
+                </div>
+                <button class="case__play" type="button" aria-label="Ver la edición estilo neón con sonido">
+                  <svg aria-hidden="true"><use href="#i-play"/></svg>
+                </button>
+                <video class="case__vid" playsinline preload="none" width="720" height="1280" data-src="assets/video/trabajos/neon.mp4" data-src-edit="assets/video/trabajos/neon.mp4" data-src-ad="assets/video/trabajos/neon-ad.mp4"></video>
+              </div>
+              <figcaption class="work__cap">
+                <h3 class="h3">Estilo neon</h3>
+                <p class="work__style">Interfaces recreadas, cifras gigantes detrás de la persona, una barra de avance y subtítulos de neon.</p>
+                <div class="work__switch" role="group" aria-label="Qué versión ver">
+                  <button type="button" aria-pressed="true" data-ver="edit">Edición</button>
+                  <button type="button" aria-pressed="false" data-ver="ad">Antes y después</button>
+                </div>
+              </figcaption>
+            </figure>
+          </li>
+          <li class="work rv" style="--rot:1.4deg">
+            <figure class="case work__case">
+              <div class="case__frame work__frame" data-case data-tilt>
+                <span class="work__tape" aria-hidden="true"></span>
+                <div class="case__cover case__cover--foto" aria-hidden="true">
+                  <img class="case__poster" src="assets/img/trabajos/motion.webp" width="540" height="960" alt="" loading="lazy" decoding="async">
+                  <span class="case__tag"><i></i>Vídeo</span>
+                  <span class="case__bar"><i></i></span>
+                  <span class="case__dur">1:00</span>
+                </div>
+                <button class="case__play" type="button" aria-label="Ver la edición estilo motion con sonido">
+                  <svg aria-hidden="true"><use href="#i-play"/></svg>
+                </button>
+                <video class="case__vid" playsinline preload="none" width="720" height="1280" data-src="assets/video/trabajos/motion.mp4" data-src-edit="assets/video/trabajos/motion.mp4" data-src-ad="assets/video/trabajos/motion-ad.mp4"></video>
+              </div>
+              <figcaption class="work__cap">
+                <h3 class="h3">Estilo motion</h3>
+                <p class="work__style">Interfaces recreadas, cifras gigantes detrás de la persona, una barra de avance y subtítulos de motion.</p>
+                <div class="work__switch" role="group" aria-label="Qué versión ver">
+                  <button type="button" aria-pressed="true" data-ver="edit">Edición</button>
+                  <button type="button" aria-pressed="false" data-ver="ad">Antes y después</button>
+                </div>
+              </figcaption>
+            </figure>
+          </li>
+        </ul>
+      </div>
+    </div>
+  </section>
+
   <!-- 3 · RESULTADOS -->
   <section class="sec sec--noche has-grid results" id="resultados" data-chapter="Resultados">
     <div class="wrap rail-wrap">
@@ -142,12 +258,12 @@
       <p class="chapter">Caso real</p>
       <div class="results__grid">
         <div class="results__text">
-          <h2 class="h2">+100 consultas en un mes. Solamente editando vídeos.</h2>
+          <h2 class="h2"><span class="circled" data-circle>+100<svg viewBox="0 0 200 90" preserveAspectRatio="none" aria-hidden="true"><path pathLength="1" d="M108 9C62 3 14 16 8 44c-6 30 52 42 104 38 48-4 86-20 82-44C190 14 140 4 96 8c-18 2-34 6-46 12"/></svg></span> consultas en un mes. Solamente editando vídeos.</h2>
           <p class="body">Adriana es coach de manifestación. Ella escribía sus guiones y publicaba sus vídeos. Nosotros recibíamos el material en bruto y lo devolvíamos editado para retener. Durante un mes publicamos 3 o 4 vídeos por semana, y entre varios resultados, dos de todos ellos le trajeron más de 100 consultas.</p>
           <ul class="stats">
             <li><span class="num">3–4</span><span class="stat__lbl">vídeos por semana</span></li>
-            <li><span class="num">2</span><span class="stat__lbl">vídeos que despegaron</span></li>
-            <li><span class="num">+100</span><span class="stat__lbl">consultas orgánicas</span></li>
+            <li><span class="num" data-count="2">2</span><span class="stat__lbl">vídeos que despegaron</span></li>
+            <li><span class="num" data-count="100" data-pre="+">+100</span><span class="stat__lbl">consultas orgánicas</span></li>
           </ul>
         </div>
         <figure class="case">
@@ -246,17 +362,17 @@
       <p class="chapter">Lo que ganas</p>
       <h2 class="h2">Tu contenido trabaja mientras tú atiendes tu negocio.</h2>
       <ul class="gain-list">
-        <li class="gain">
+        <li class="gain rv">
           <span class="gain__icon" aria-hidden="true"><svg class="ic-a"><use href="#i-chat"/></svg><svg class="ic-b"><use href="#i-ok"/></svg></span>
           <h3 class="h3">Tus redes te traen clientes.</h3>
           <p class="body">Cada vídeo tiene un objetivo: que la persona correcta te escriba. Las recomendaciones dejan de ser tu única fuente.</p>
         </li>
-        <li class="gain">
+        <li class="gain rv">
           <span class="gain__icon" aria-hidden="true"><svg class="ic-a"><use href="#i-reloj"/></svg><svg class="ic-b"><use href="#i-ok"/></svg></span>
           <h3 class="h3">Tu tiempo vuelve a tus clientes.</h3>
           <p class="body">Dejas de perder horas pensando qué publicar o editando de noche.</p>
         </li>
-        <li class="gain">
+        <li class="gain rv">
           <span class="gain__icon" aria-hidden="true"><svg class="ic-a"><use href="#i-voz"/></svg><svg class="ic-b"><use href="#i-ok"/></svg></span>
           <h3 class="h3">Contenido que suena a ti.</h3>
           <p class="body">Documentamos cómo hablas para que cada vídeo muestre tu nivel real, sin plantillas copiadas de tu competencia.</p>

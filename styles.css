@@ -212,14 +212,24 @@ ul, ol { margin: 0; padding: 0; }
 .js .marker--view.is-marked { animation-play-state: running; }
 /* script.js parte cada marcador en sus líneas: se subraya una línea, después la siguiente, y así */
 .js .marker.is-split { background: none; animation: none; padding: 0; }
-.mk-line {
-  padding: 0 .05em;
-  background: var(--brush) no-repeat 0 92% / 0% var(--mk-h);
-  -webkit-box-decoration-break: clone;
-  box-decoration-break: clone;
-  animation: marcar .55s cubic-bezier(.45, .1, .25, 1) forwards;
+.mk-line { position: relative; isolation: isolate; padding: 0 .05em; }
+/* el trazo es una capa aparte que se estira con transform: lo anima la tarjeta gráfica, sin repintar el texto */
+.mk-line::before {
+  content: "";
+  position: absolute;
+  z-index: -1;
+  left: 0;
+  right: 0;
+  bottom: .07em;
+  height: var(--mk-h);
+  background: var(--brush) no-repeat 0 0 / 100% 100%;
+  transform: scaleX(0);
+  transform-origin: 0 50%;
+  animation: marcar-x .55s cubic-bezier(.45, .1, .25, 1) var(--ld, 0s) forwards;
+  pointer-events: none;
 }
-.marker--view:not(.is-marked) .mk-line { animation-play-state: paused; }
+.marker--view:not(.is-marked) .mk-line::before { animation-play-state: paused; }
+@keyframes marcar-x { to { transform: scaleX(1); } }
 @keyframes marcar { to { background-size: 100% var(--mk-h); } }
 
 /* ---------- Botones ---------- */
@@ -808,6 +818,8 @@ section[id] { scroll-margin-top: 8px; }
 }
 @keyframes latido { 0% { transform: scale(1); opacity: .7; } 70%, 100% { transform: scale(1.55); opacity: 0; } }
 .lite .case__play::before { animation: none; opacity: 0; }
+/* el tráiler del inicio ya se ve como vídeo (tiene foto): sin anillo, así la primera pantalla carga más liviana */
+.case--hero .case__play::before { animation: none; opacity: 0; }
 
 .case__vid { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; display: none; background: #000; }
 .case__frame.is-playing .case__vid { display: block; }
@@ -847,6 +859,100 @@ section[id] { scroll-margin-top: 8px; }
   color: var(--text);
   text-wrap: balance;
 }
+
+/* ---------- 3b · Algunos de nuestros trabajos (idea: tarjetas con cinta, inspiradas en Power Lab) ---------- */
+.works__grid { display: grid; gap: 30px; }
+.works__list { list-style: none; display: flex; gap: 18px; padding: 14px 0 8px; }
+.work { flex: 1 1 0; min-width: 0; }
+.work__case { max-width: 320px; margin-inline: auto; }
+.work__frame {
+  --rx: 0deg;
+  --ry: 0deg;
+  aspect-ratio: 9 / 16;
+  overflow: visible;
+  transform: perspective(900px) rotate(var(--rot, 0deg)) rotateX(var(--rx)) rotateY(var(--ry));
+  transition: transform .5s var(--ease);
+}
+.work__frame > .case__cover, .work__frame > .case__vid { border-radius: inherit; overflow: hidden; }
+.work__frame.is-playing { transform: none; }
+.work__tape {
+  position: absolute;
+  z-index: 4;
+  top: -11px;
+  left: 50%;
+  width: 92px;
+  height: 22px;
+  margin-left: -46px;
+  border-radius: 3px;
+  background: linear-gradient(180deg, rgba(245, 223, 158, .82), rgba(230, 200, 115, .68));
+  box-shadow: 0 3px 10px rgba(0, 0, 0, .35);
+  transform: rotate(var(--tape, -2deg));
+  pointer-events: none;
+}
+.work:nth-child(2) .work__tape { --tape: 2.5deg; }
+.work__frame.is-playing .work__tape { opacity: 0; }
+.work__frame.is-pop { animation: rebote .45s var(--ease); }
+@keyframes rebote { 40% { transform: perspective(900px) rotate(var(--rot, 0deg)) scale(.96); } }
+.case__cover--foto .case__poster { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
+.work__cap { margin-top: 16px; text-align: left; }
+.work__cap .h3 { margin-bottom: 4px; }
+.work__style { color: var(--text-mid); font-size: .875rem; line-height: 1.45; }
+.work__switch {
+  display: inline-flex;
+  margin-top: 12px;
+  padding: 3px;
+  border-radius: 999px;
+  box-shadow: inset 0 0 0 1px var(--border-strong);
+}
+.work__switch button {
+  min-height: 44px;
+  padding: 0 14px;
+  border: 0;
+  border-radius: 999px;
+  background: none;
+  color: var(--text-mid);
+  font-size: .8125rem;
+  font-weight: 600;
+  cursor: pointer;
+  transition: background-color .25s var(--ease), color .25s var(--ease);
+}
+.work__switch button[aria-pressed="true"] { background: var(--gold-soft); color: var(--text); box-shadow: inset 0 0 0 1px var(--gold-line); }
+/* varios vídeos: fila que se desliza en horizontal, con barra de scroll dorada visible */
+.works__list {
+  margin-right: calc(-1 * var(--gutter));
+  padding: 18px var(--gutter) 22px 4px;
+  overflow-x: auto;
+  scroll-snap-type: x mandatory;
+  scrollbar-width: thin;
+  scrollbar-color: var(--gold) rgba(255, 255, 255, .08);
+}
+.works__list::-webkit-scrollbar { height: 6px; }
+.works__list::-webkit-scrollbar-track { background: rgba(255, 255, 255, .08); border-radius: 6px; }
+.works__list::-webkit-scrollbar-thumb { background: var(--gold); border-radius: 6px; }
+.work { scroll-snap-align: start; }
+@media (max-width: 599px) {
+  .work { flex: 0 0 74%; }
+}
+
+/* círculo dibujado a mano alrededor de la cifra */
+.circled { position: relative; display: inline-block; white-space: nowrap; }
+.circled svg {
+  position: absolute;
+  left: -15%;
+  top: -24%;
+  width: 132%;
+  height: 148%;
+  max-width: none;
+  overflow: visible;
+  pointer-events: none;
+}
+.circled path { fill: none; stroke: var(--gold-2); stroke-width: 3; stroke-linecap: round; vector-effect: non-scaling-stroke; stroke-dasharray: 1 1.02; stroke-dashoffset: 0; }
+.js .circled path { stroke-dashoffset: 1.02; transition: stroke-dashoffset 1s cubic-bezier(.45, .1, .25, 1) .25s; }
+.js .circled.is-drawn path { stroke-dashoffset: 0; }
+
+/* entradas al aparecer: suben con un giro leve (solo transform y opacity) */
+.js .rv { opacity: 0; transform: translateY(26px) rotate(var(--rot-in, -1.5deg)); }
+.js .rv.is-in { opacity: 1; transform: none; transition: opacity .7s var(--ease), transform .8s var(--ease); transition-delay: var(--rv-d, 0s); }
 
 /* ---------- 4 · El problema: mito vs realidad ---------- */
 .problem__head .body { margin-top: 4px; }
@@ -1532,8 +1638,11 @@ section[id] { scroll-margin-top: 8px; }
 
 /* ---------- Modo ligero / accesible / movimiento reducido ---------- */
 .lite .fish-line, .lite .fish-halo { animation: none; stroke-dashoffset: 0; }
-.lite .marker, .lite .mk-line { animation: none; background-size: 100% var(--mk-h); }
+.lite .marker { animation: none; background-size: 100% var(--mk-h); }
+.lite .mk-line::before { animation: none; transform: none; }
 .lite .hero__pulses, .lite .step__aura { display: none; }
+.lite .rv { opacity: 1 !important; transform: none !important; }
+.lite .circled path { stroke-dashoffset: 0; transition: none; }
 .lite .beam { display: none; }
 .lite [data-reveal] .w { opacity: 1 !important; }
 .a11y { font-size: 112.5%; }
@@ -1543,8 +1652,11 @@ section[id] { scroll-margin-top: 8px; }
 
 @media (prefers-reduced-motion: reduce) {
   .js .fish-line, .js .fish-halo { animation: none; stroke-dashoffset: 0; }
-  .js .marker, .mk-line { animation: none; background-size: 100% var(--mk-h); }
+  .js .marker { animation: none; background-size: 100% var(--mk-h); }
+  .mk-line::before { animation: none; transform: none; }
   .hero__pulses, .step__aura { display: none; }
+  .js .rv { opacity: 1; transform: none; }
+  .js .circled path { stroke-dashoffset: 0; }
   .beam { display: none; }
   .js .quiz__step.is-active, .quiz__result { animation: none; }
   *, *::before, *::after { transition-duration: .01ms !important; }
@@ -1610,6 +1722,10 @@ section[id] { scroll-margin-top: 8px; }
   .case--hero, .case--hero .case__frame { width: 100%; height: 100%; max-width: none; margin: 0; aspect-ratio: auto; }
   .hero__text .h1 { max-width: none; font-size: clamp(2.4rem, 4vw, 3.9rem); }
   .h1 .ln { white-space: nowrap; }
+  /* sin tráiler (quitado por ahora): el texto vuelve a ocupar el ancho y cada frase del titular va en una línea */
+  .hero:not(:has(.hero__media)) .hero__text { padding-right: var(--gutter); }
+  .hero:not(:has(.hero__media)) .hero__text .h1 { font-size: clamp(2.6rem, 4.55vw, 4.4rem); }
+  .hero:not(:has(.hero__media)) .h1 .ln { white-space: nowrap; }
 
   .about__grid { grid-template-columns: 420px minmax(0, 1fr); gap: 72px; align-items: center; }
 
@@ -1618,6 +1734,10 @@ section[id] { scroll-margin-top: 8px; }
   .close-line { margin-top: 72px; }
 
   .myths { grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 18px; margin-top: 40px; }
+
+  .works__grid { gap: 36px; }
+  .works__list { gap: 34px; }
+  .work { flex: 0 0 280px; }
 
   .who__grid { grid-template-columns: minmax(0, 1.15fr) minmax(0, .85fr); gap: 72px; align-items: end; }
 

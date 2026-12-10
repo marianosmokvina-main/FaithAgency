@@ -71,6 +71,89 @@
     });
   });
 
+  /* los vídeos se pausan solos al salir de la pantalla */
+  if ('IntersectionObserver' in window) {
+    const vidIO = new IntersectionObserver((entries) => entries.forEach((e) => { if (!e.isIntersecting && !e.target.paused) e.target.pause(); }), { threshold: 0 });
+    caseVids.forEach((v) => vidIO.observe(v));
+  }
+
+  /* ---------- Trabajos: edición / antes y después, rebote al tocar e inclinación hacia el ratón ---------- */
+  $$('.work').forEach((card) => {
+    const frame = $('.work__frame', card);
+    const vid = $('.case__vid', card);
+    const btns = $$('[data-ver]', card);
+    btns.forEach((b) => b.addEventListener('click', () => {
+      const ver = b.dataset.ver;
+      btns.forEach((o) => o.setAttribute('aria-pressed', String(o === b)));
+      const next = ver === 'ad' ? vid.dataset.srcAd : vid.dataset.srcEdit;
+      vid.dataset.src = next;
+      if (vid.getAttribute('src')) {
+        const playing = !vid.paused;
+        vid.src = next;
+        if (playing || ver === 'ad') { const p = vid.play(); if (p && p.catch) p.catch(() => {}); }
+      }
+      if (ver === 'ad' && !frame.classList.contains('is-playing')) $('.case__play', frame).click();
+    }));
+    $('.case__play', frame).addEventListener('click', () => {
+      frame.classList.remove('is-pop'); void frame.offsetWidth; frame.classList.add('is-pop');
+    });
+    if (window.matchMedia('(hover: hover)').matches) {
+      frame.addEventListener('mousemove', (e) => {
+        if (frame.classList.contains('is-playing') || isLite()) return;
+        const r = frame.getBoundingClientRect();
+        frame.style.setProperty('--ry', `${(((e.clientX - r.left) / r.width - 0.5) * 10).toFixed(2)}deg`);
+        frame.style.setProperty('--rx', `${(-((e.clientY - r.top) / r.height - 0.5) * 10).toFixed(2)}deg`);
+      });
+      frame.addEventListener('mouseleave', () => { frame.style.setProperty('--rx', '0deg'); frame.style.setProperty('--ry', '0deg'); });
+    }
+  });
+
+  /* ---------- Entradas al aparecer, cifras que cuentan y círculo a mano ---------- */
+  const countUp = (el) => {
+    const to = Number(el.dataset.count);
+    const pre = el.dataset.pre || '';
+    if (isLite() || !to) { el.textContent = pre + to; return; }
+    const t0 = performance.now();
+    const dur = 1400;
+    const step = (t) => {
+      const k = Math.min(1, (t - t0) / dur);
+      el.textContent = pre + Math.round(to * (1 - Math.pow(1 - k, 4)));
+      if (k < 1) requestAnimationFrame(step);
+    };
+    requestAnimationFrame(step);
+  };
+  if ('IntersectionObserver' in window) {
+    const inIO = new IntersectionObserver((entries, obs) => {
+      entries.forEach((e) => {
+        if (!e.isIntersecting) return;
+        const el = e.target;
+        if (el.classList.contains('rv')) el.classList.add('is-in');
+        if (el.dataset.count) countUp(el);
+        if (el.hasAttribute('data-circle')) el.classList.add('is-drawn');
+        obs.unobserve(el);
+      });
+    }, { rootMargin: '0px 0px -12% 0px' });
+    $$('.rv, [data-count], [data-circle]').forEach((el, i) => {
+      if (el.classList.contains('rv')) el.style.setProperty('--rv-d', `${(i % 3) * 0.08}s`);
+      inIO.observe(el);
+    });
+  } else {
+    $$('.rv').forEach((el) => el.classList.add('is-in'));
+    $$('[data-circle]').forEach((el) => el.classList.add('is-drawn'));
+  }
+
+  /* ---------- Botones magnéticos (solo con ratón) ---------- */
+  if (window.matchMedia('(hover: hover) and (pointer: fine)').matches) {
+    $$('.btn--gold').forEach((b) => {
+      b.addEventListener('mousemove', (e) => {
+        if (isLite()) return;
+        const r = b.getBoundingClientRect();
+        b.style.transform = `translate(${((e.clientX - r.left - r.width / 2) * 0.15).toFixed(1)}px, ${((e.clientY - r.top - r.height / 2) * 0.22).toFixed(1)}px)`;
+      });
+      b.addEventListener('mouseleave', () => { b.style.transform = ''; });
+    });
+  }
+
   /* ---------- El hilo: se dibuja con el scroll ---------- */
   const drawables = [];
   $$('.rail i, .faith__line i').forEach((el) => drawables.push({ el, host: el.parentElement, kind: 'scale' }));
@@ -363,7 +446,7 @@
       list.forEach((mk) => {
         if (mk.classList.contains('is-split')) return;
         splitLines(mk).forEach((line) => {
-          line.style.animationDelay = `${t.toFixed(2)}s`;
+          line.style.setProperty('--ld', `${t.toFixed(2)}s`);
           t += LINE_DUR + LINE_GAP;
         });
         mk.classList.add('is-split');
