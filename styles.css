@@ -822,6 +822,9 @@ section[id] { scroll-margin-top: 8px; }
 .case--hero .case__play::before { animation: none; opacity: 0; }
 
 .case__vid { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; display: none; background: #000; }
+/* pantalla completa: el vídeo se ve entero (vertical, con franjas negras), sin recortarse */
+.case__vid:fullscreen { object-fit: contain; background: #000; }
+.case__vid:-webkit-full-screen { object-fit: contain; background: #000; }
 .case__frame.is-playing .case__vid { display: block; }
 .case__frame.is-playing .case__cover, .case__frame.is-playing .case__play { display: none; }
 .case__play {
@@ -878,19 +881,28 @@ section[id] { scroll-margin-top: 8px; }
 .work__tape {
   position: absolute;
   z-index: 4;
-  top: -11px;
+  top: calc(-16px + var(--ty, 0px));
   left: 50%;
-  width: 92px;
-  height: 22px;
-  margin-left: -46px;
-  border-radius: 3px;
-  background: linear-gradient(180deg, rgba(245, 223, 158, .82), rgba(230, 200, 115, .68));
-  box-shadow: 0 3px 10px rgba(0, 0, 0, .35);
-  transform: rotate(var(--tape, -2deg));
+  width: var(--tw, 128px);
+  height: var(--th, 32px);
+  margin-left: calc(var(--tw, 128px) / -2 + var(--tx, 0px));
+  /* cinta translúcida con brillo y textura de rayas finas */
+  background:
+    repeating-linear-gradient(90deg, rgba(255, 255, 255, .09) 0 2px, transparent 2px 5px),
+    linear-gradient(180deg, rgba(255, 245, 210, .97), rgba(245, 223, 158, .75) 45%, rgba(230, 200, 115, .89));   /* opacidad subida dos veces un 33 % */
+  box-shadow: 0 4px 12px rgba(0, 0, 0, .35), inset 0 1px 0 rgba(255, 255, 255, .35), inset 0 -1px 0 rgba(0, 0, 0, .12);
+  /* puntas cortadas en zigzag, como cinta rota a mano */
+  clip-path: polygon(0.0% 0%, 3.0% 10%, 0.0% 20%, 3.0% 30%, 0.0% 40%, 3.0% 50%, 0.0% 60%, 3.0% 70%, 0.0% 80%, 3.0% 90%, 0.0% 100%, 100.0% 100%, 97.0% 90%, 100.0% 80%, 97.0% 70%, 100.0% 60%, 97.0% 50%, 100.0% 40%, 97.0% 30%, 100.0% 20%, 97.0% 10%, 100.0% 0%);
+  -webkit-backdrop-filter: blur(1.5px);
+  backdrop-filter: blur(1.5px);
+  transform: rotate(var(--tape, -3deg));
   pointer-events: none;
 }
-.work:nth-child(2) .work__tape { --tape: 2.5deg; }
-.work__frame.is-playing .work__tape { opacity: 0; }
+/* cada cinta distinta: tamaño, ángulo, posición, tono y corte */
+.work:nth-child(4n+1) .work__tape { --tw: 128px; --th: 32px; --tape: -3deg; --tx: 0px; clip-path: polygon(0.6% 0%, 3.4% 10%, 2.2% 20%, 2.9% 30%, 0.4% 40%, 3.8% 50%, 3.4% 60%, 2.0% 70%, 1.0% 80%, 4.1% 90%, 0.1% 100%, 97.6% 100%, 99.9% 90%, 95.7% 80%, 96.8% 70%, 100.0% 60%, 98.1% 50%, 99.9% 40%, 96.5% 30%, 98.0% 20%, 98.9% 10%, 96.2% 0%); }
+.work:nth-child(4n+2) .work__tape { --tw: 104px; --th: 28px; --tape: 4deg; --tx: 0px; clip-path: polygon(4.3% 0%, 0.3% 10%, 3.8% 20%, 3.0% 30%, 2.7% 40%, 2.6% 50%, 1.9% 60%, 3.3% 70%, 4.3% 80%, 2.0% 90%, 0.2% 100%, 99.9% 100%, 98.8% 90%, 97.6% 80%, 95.5% 70%, 98.2% 60%, 99.3% 50%, 97.3% 40%, 98.6% 30%, 96.7% 20%, 99.6% 10%, 95.7% 0%); filter: hue-rotate(-8deg) saturate(.85); }
+.work:nth-child(4n+3) .work__tape { --tw: 146px; --th: 30px; --tape: -1.2deg; --tx: 4px; clip-path: polygon(1.1% 0%, 1.7% 10%, 2.8% 20%, 0.1% 30%, 1.2% 40%, 4.5% 50%, 3.8% 60%, 2.9% 70%, 2.9% 80%, 2.4% 90%, 3.0% 100%, 99.7% 100%, 96.7% 90%, 96.1% 80%, 99.3% 70%, 97.9% 60%, 97.9% 50%, 98.9% 40%, 96.2% 30%, 99.7% 20%, 97.3% 10%, 97.6% 0%); filter: brightness(1.12); opacity: .75; }
+.work:nth-child(4n+4) .work__tape { --tw: 100px; --th: 32px; --tape: 2deg; --tx: 0px; --ty: -6px; clip-path: polygon(1.1% 0%, 1.8% 10%, 0.3% 20%, 4.1% 30%, 3.4% 40%, 2.4% 50%, 0.8% 60%, 1.0% 70%, 3.7% 80%, 3.6% 90%, 1.4% 100%, 97.2% 100%, 99.1% 90%, 96.4% 80%, 95.8% 70%, 99.5% 60%, 98.8% 50%, 99.0% 40%, 96.4% 30%, 98.2% 20%, 99.3% 10%, 99.5% 0%); filter: saturate(.7) brightness(.95); }
 .work__frame.is-pop { animation: rebote .45s var(--ease); }
 @keyframes rebote { 40% { transform: perspective(900px) rotate(var(--rot, 0deg)) scale(.96); } }
 .case__cover--foto .case__poster { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
@@ -920,7 +932,7 @@ section[id] { scroll-margin-top: 8px; }
 /* varios vídeos: fila que se desliza en horizontal, con barra de scroll dorada visible */
 .works__list {
   margin-right: calc(-1 * var(--gutter));
-  padding: 18px var(--gutter) 22px 4px;
+  padding: 34px var(--gutter) 22px 4px;   /* espacio arriba para que la cinta no se corte */
   overflow-x: auto;
   scroll-snap-type: x mandatory;
   scrollbar-width: thin;
@@ -1809,3 +1821,4 @@ section[id] { scroll-margin-top: 8px; }
   }
   .island__scrim { background: rgba(5, 5, 4, .25); }
 }
+.work .case__tag { top: 24px; }   /* un poco más abajo: la cinta no lo tapa */
